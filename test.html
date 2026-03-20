@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS about sections · premium concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Inter", sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    p {
+      color: #334155;
+      font-size: 1.125rem;
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+    /* --- section 1 : overlapping visual + stats --- */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .stats-row {
+      display: flex;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .visual-wrapper {
+      position: relative;
+      height: 400px;
+      width: 100%;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(2px);
+      animation: float 5s infinite alternate ease-in-out;
+    }
+    .blob i {
+      font-size: 2.5rem;
+      color: white;
+      opacity: 0.95;
+    }
+    .blob-1 {
+      width: 220px;
+      height: 220px;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      top: 10%;
+      left: 0;
+    }
+    .blob-2 {
+      width: 180px;
+      height: 180px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      bottom: 10%;
+      right: 10%;
+    }
+    .blob-3 {
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      top: 40%;
+      right: 30%;
+    }
+    .blob:hover {
+      animation: none;
+      transform: scale(1.05) translateY(-5px);
+      box-shadow: 0 30px 40px -10px rgba(0,0,0,0.2);
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* --- section 2 : evolution timeline / two acts --- */
+    .section-2 {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 48px;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+      margin: 80px 0;
+    }
+    .evolution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .evolution-card {
+      background: #f8fafc;
+      padding: 32px;
+      border-radius: 1.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+    .evolution-card:hover {
+      transform: translateY(-6px);
+      border-color: #94a3b8;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .card-header i {
+      font-size: 2rem;
+      color: #3b82f6;
+      background: #dbeafe;
+      padding: 12px;
+      border-radius: 16px;
+    }
+    .card-header h3 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .evolution-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .evolution-list li {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #334155;
+    }
+    .evolution-list i {
+      color: #3b82f6;
+      width: 20px;
+    }
+    .card-stat {
+      margin-top: 24px;
+      font-weight: 600;
+      color: #0f172a;
+      background: #ffffff;
+      padding: 12px 16px;
+      border-radius: 40px;
+      display: inline-block;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* --- section 3 : three pillars with micro stats --- */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .principle-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 32px;
+      box-shadow: 0 10px 25px -10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #f1f5f9;
+    }
+    .principle-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+      border-color: #cbd5e1;
+    }
+    .principle-icon {
+      font-size: 2rem;
+      color: #3b82f6;
+      background: #dbeafe;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      transition: background 0.2s;
+    }
+    .principle-card:hover .principle-icon {
+      background: #bfdbfe;
+    }
+    .principle-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .principle-card p {
+      font-size: 1rem;
+      margin-bottom: 24px;
+      color: #475569;
+    }
+    .principle-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 8px 16px;
+      border-radius: 40px;
+      width: fit-content;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .principle-stats i {
+      color: #3b82f6;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .evolution-grid { grid-template-columns: 1fr; }
+      .visual-wrapper { height: 300px; }
+      .blob-1 { width: 180px; height: 180px; }
+      .blob-2 { width: 150px; height: 150px; }
+      .blob-3 { width: 130px; height: 130px; }
+      h2 { font-size: 2rem; }
+      .section-2 { padding: 32px; }
+    }
+    @media (max-width: 500px) {
+      .stats-row { flex-wrap: wrap; gap: 20px; }
+      .container { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- section 1 — abstract visual story + key stats -->
+    <section class="section-1">
+      <div class="grid-2">
+        <div>
+          <h2>Built differently to work better</h2>
+          <p>We started in 2020 with a simple belief: software should adapt to people, not the other way around. Today, our platform helps thousands of teams streamline their work with elegance and speed.</p>
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-number">10k+</span>
+              <span class="stat-label">active users</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">99.9%</span>
+              <span class="stat-label">uptime</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">30+</span>
+              <span class="stat-label">integrations</span>
+            </div>
+          </div>
+        </div>
+        <div class="visual-wrapper">
+          <div class="blob blob-1"><i class="fas fa-rocket"></i></div>
+          <div class="blob blob-2"><i class="fas fa-chart-line"></i></div>
+          <div class="blob blob-3"><i class="fas fa-users"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- section 2 — evolution / then & now -->
+    <section class="section-2">
+      <h2>Our evolution in two acts</h2>
+      <p>From a scrappy startup to a global team — here’s how we grew.</p>
+      <div class="evolution-grid">
+        <div class="evolution-card">
+          <div class="card-header">
+            <i class="fas fa-seedling"></i>
+            <h3>2020</h3>
+          </div>
+          <ul class="evolution-list">
+            <li><i class="fas fa-check-circle"></i> Launched MVP with 3 core features</li>
+            <li><i class="fas fa-check-circle"></i> 100 first users in 2 months</li>
+            <li><i class="fas fa-check-circle"></i> Bootstrapped, team of 4</li>
+          </ul>
+          <div class="card-stat">⭐ First commit: March 2020</div>
+        </div>
+        <div class="evolution-card">
+          <div class="card-header">
+            <i class="fas fa-chart-pie"></i>
+            <h3>Today</h3>
+          </div>
+          <ul class="evolution-list">
+            <li><i class="fas fa-check-circle"></i> 10k+ users across 40 countries</li>
+            <li><i class="fas fa-check-circle"></i> 50+ team members, remote-first</li>
+            <li><i class="fas fa-check-circle"></i> $5M ARR and growing</li>
+          </ul>
+          <div class="card-stat">🚀 4.9/5 rating on G2</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- section 3 — three pillars (product principles + micro stats) -->
+    <section class="section-3">
+      <h2>Three pillars of our product</h2>
+      <p>Every feature we build is guided by these principles.</p>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <div class="principle-icon"><i class="fas fa-heart"></i></div>
+          <h3>User-first design</h3>
+          <p>We obsess over the experience, creating interfaces that feel intuitive and effortless.</p>
+          <div class="principle-stats"><i class="fas fa-smile"></i> 98% satisfaction</div>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Enterprise security</h3>
+          <p>Your data is protected with end-to-end encryption, SOC2 compliance, and SSO.</p>
+          <div class="principle-stats"><i class="fas fa-lock"></i> SOC2 Type II</div>
+        </div>
+        <div class="principle-card">
+          <div class="principle-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Blazing performance</h3>
+          <p>Lightning-fast load times and real-time updates, even with large datasets.</p>
+          <div class="principle-stats"><i class="fas fa-tachometer-alt"></i> &#60;100ms latency</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
